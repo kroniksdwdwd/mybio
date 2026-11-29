@@ -17,7 +17,7 @@
       "appId": "227300",
       "icon": "https://shared.fastly.steamstatic.com/community_assets/images/apps/227300/adc18a4fc9adc0330144b76d61cbda68bb2394a0.jpg",
       "logo": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/227300/da84d11d3ddd817e0cca299608b469a854d75ba5/capsule_184x69.jpg?t=1794502925",
-      "hours2wk": 18.6,
+      "hours2wk": 17,
       "hoursTotal": 49,
       "cover": "https://media.steampowered.com/steam/apps/227300/library_600x900.jpg",
       "achievements": {
@@ -30,7 +30,7 @@
       "appId": "730",
       "icon": "https://shared.fastly.steamstatic.com/community_assets/images/apps/730/8dbc71957312bbd3baea65848b545be9eae2a355.jpg",
       "logo": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/730/942c04efaa5bc87afb6f2a97dbf17ac614c8a84d/capsule_184x69.jpg?t=1793054556",
-      "hours2wk": 4.6,
+      "hours2wk": 4.2,
       "hoursTotal": 566,
       "cover": "https://media.steampowered.com/steam/apps/730/library_600x900.jpg",
       "achievements": {
@@ -43,7 +43,7 @@
       "appId": "4262460",
       "icon": "https://shared.fastly.steamstatic.com/community_assets/images/apps/4262460/6925066dc70cf9453455a8c1db9539521a116f63.jpg",
       "logo": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4262460/0cef00dbfabf5f15adbf8b18e84cc8ef53dce963/capsule_184x69.jpg?t=1795595062",
-      "hours2wk": 1.6,
+      "hours2wk": 0.6,
       "hoursTotal": 10.5,
       "cover": "https://shared.fastly.steamstatic.com/community_assets/images/apps/4262460/6925066dc70cf9453455a8c1db9539521a116f63.jpg",
       "achievements": {
@@ -63,20 +63,7 @@
         "achieved": 0,
         "total": 23
       }
-    },
-    {
-      "name": "DDNet",
-      "appId": "412220",
-      "icon": "https://shared.fastly.steamstatic.com/community_assets/images/apps/412220/fd98ee937665b65eeb4309d04709abad88c7dfa6.jpg",
-      "logo": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/412220/capsule_184x69.jpg?t=1757418450",
-      "hours2wk": 0.1,
-      "hoursTotal": 96,
-      "cover": "https://media.steampowered.com/steam/apps/412220/library_600x900.jpg",
-      "achievements": {
-        "achieved": 0,
-        "total": 0
-      }
     }
   ],
-  "updatedAt": "2026-11-28T20:18:48.223Z"
+  "updatedAt": "2026-11-29T07:41:08.012Z"
 }
