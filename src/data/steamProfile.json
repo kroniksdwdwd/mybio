@@ -5,8 +5,8 @@
   "realname": ".hilkach.",
   "location": "Singapore",
   "memberSince": "June 26, 2025",
-  "onlineState": "offline",
-  "stateMessage": "Offline",
+  "onlineState": "online",
+  "stateMessage": "Online",
   "avatarIcon": "https://avatars.fastly.steamstatic.com/1e2eed4131c3f391e30bba0c78559a0617acc765.jpg",
   "avatarMedium": "https://avatars.fastly.steamstatic.com/1e2eed4131c3f391e30bba0c78559a0617acc765_medium.jpg",
   "avatarFull": "https://avatars.fastly.steamstatic.com/1e2eed4131c3f391e30bba0c78559a0617acc765_full.jpg",
@@ -17,7 +17,7 @@
       "appId": "227300",
       "icon": "https://shared.fastly.steamstatic.com/community_assets/images/apps/227300/adc18a4fc9adc0330144b76d61cbda68bb2394a0.jpg",
       "logo": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/227300/da84d11d3ddd817e0cca299608b469a854d75ba5/capsule_184x69.jpg?t=1796222631",
-      "hours2wk": 16.4,
+      "hours2wk": 16,
       "hoursTotal": 53,
       "cover": "https://media.steampowered.com/steam/apps/227300/library_600x900.jpg",
       "achievements": {
@@ -26,13 +26,13 @@
       }
     },
     {
-      "name": "Counter-Strike 2",
-      "appId": "730",
-      "icon": "https://shared.fastly.steamstatic.com/community_assets/images/apps/730/8dbc71957312bbd3baea65848b545be9eae2a355.jpg",
-      "logo": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/730/942c04efaa5bc87afb6f2a97dbf17ac614c8a84d/capsule_184x69.jpg?t=1793054556",
-      "hours2wk": 1.1,
-      "hoursTotal": 566,
-      "cover": "https://media.steampowered.com/steam/apps/730/library_600x900.jpg",
+      "name": "Waltz &amp; Jam Demo",
+      "appId": "2943400",
+      "icon": "https://shared.fastly.steamstatic.com/community_assets/images/apps/2943400/c6da72b73f846f9a57d7295f410d6469a22bd293.jpg",
+      "logo": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2943400/156e8db65aa2b680d2f4699d680dfb692cd29d27/capsule_184x69.jpg?t=1796196616",
+      "hours2wk": 0.9,
+      "hoursTotal": 0.9,
+      "cover": "https://media.steampowered.com/steam/apps/2943400/library_600x900.jpg",
       "achievements": {
         "achieved": 0,
         "total": 0
@@ -50,7 +50,20 @@
         "achieved": 13,
         "total": 45
       }
+    },
+    {
+      "name": "Counter-Strike 2",
+      "appId": "730",
+      "icon": "https://shared.fastly.steamstatic.com/community_assets/images/apps/730/8dbc71957312bbd3baea65848b545be9eae2a355.jpg",
+      "logo": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/730/942c04efaa5bc87afb6f2a97dbf17ac614c8a84d/capsule_184x69.jpg?t=1793054556",
+      "hours2wk": 0.2,
+      "hoursTotal": 566,
+      "cover": "https://media.steampowered.com/steam/apps/730/library_600x900.jpg",
+      "achievements": {
+        "achieved": 0,
+        "total": 0
+      }
     }
   ],
-  "updatedAt": "2026-12-03T07:48:32.228Z"
+  "updatedAt": "2026-12-04T08:02:18.572Z"
 }
