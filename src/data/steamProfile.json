@@ -17,7 +17,7 @@
       "appId": "227300",
       "icon": "https://shared.fastly.steamstatic.com/community_assets/images/apps/227300/adc18a4fc9adc0330144b76d61cbda68bb2394a0.jpg",
       "logo": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/227300/da84d11d3ddd817e0cca299608b469a854d75ba5/capsule_184x69.jpg?t=1796640432",
-      "hours2wk": 6.5,
+      "hours2wk": 6.2,
       "hoursTotal": 55,
       "cover": "https://media.steampowered.com/steam/apps/227300/library_600x900.jpg",
       "achievements": {
@@ -30,9 +30,22 @@
       "appId": "2943400",
       "icon": "https://shared.fastly.steamstatic.com/community_assets/images/apps/2943400/c6da72b73f846f9a57d7295f410d6469a22bd293.jpg",
       "logo": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2943400/156e8db65aa2b680d2f4699d680dfb692cd29d27/capsule_184x69.jpg?t=1796461126",
-      "hours2wk": 2,
-      "hoursTotal": 2,
+      "hours2wk": 3,
+      "hoursTotal": 3,
       "cover": "https://media.steampowered.com/steam/apps/2943400/library_600x900.jpg",
+      "achievements": {
+        "achieved": 0,
+        "total": 0
+      }
+    },
+    {
+      "name": "Counter-Strike 2",
+      "appId": "730",
+      "icon": "https://shared.fastly.steamstatic.com/community_assets/images/apps/730/8dbc71957312bbd3baea65848b545be9eae2a355.jpg",
+      "logo": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/730/942c04efaa5bc87afb6f2a97dbf17ac614c8a84d/capsule_184x69.jpg?t=1793054556",
+      "hours2wk": 0.6,
+      "hoursTotal": 567,
+      "cover": "https://media.steampowered.com/steam/apps/730/library_600x900.jpg",
       "achievements": {
         "achieved": 0,
         "total": 0
@@ -65,5 +78,5 @@
       }
     }
   ],
-  "updatedAt": "2026-12-10T23:06:02.385Z"
+  "updatedAt": "2026-12-11T15:23:05.622Z"
 }
