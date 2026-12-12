@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { site } from './config/site';
-import { loadSteamProfile, loadSteamStatus, staticSteamProfile } from './lib/steam';
+import { loadSteamData, loadSteamProfile, loadSteamStatus, staticSteamProfile } from './lib/steam';
 import smoothScroll from './lib/smoothScroll';
 import Nav, { SectionIndicator } from './components/Nav';
 import Hero from './components/Hero';
@@ -17,7 +17,29 @@ export default function App() {
   useEffect(() => {
     let alive = true;
 
-    // 1) Свежий статус из GitHub (обновляется каждые 5 минут)
+    const applyGames = (data) => {
+      if (!alive || !data) return;
+      setSteam((prev) => {
+        // Не перетираем более свежие данные старыми (бывает, что GitHub
+        // ещё отдаёт файл из кэша после обновления)
+        const fresh =
+          !data.updatedAt || !prev.updatedAt
+            ? true
+            : new Date(data.updatedAt) >= new Date(prev.updatedAt);
+        if (!fresh) return prev;
+        return {
+          ...prev,
+          games: data.games,
+          updatedAt: data.updatedAt || prev.updatedAt,
+        };
+      });
+      setSteamLive(true);
+    };
+
+    // 1) Свежие игры и часы с GitHub (бот обновляет их каждый час)
+    loadSteamData().then(applyGames);
+
+    // 2) Свежий статус и аватар из GitHub (обновляется каждые 5 минут)
     loadSteamStatus().then((status) => {
       if (!alive || !status) return;
       setSteam((prev) => ({
@@ -31,19 +53,25 @@ export default function App() {
       setSteamChecking(false);
     });
 
-    // 2) Дополнительно пробуем профиль напрямую (бывает точнее по времени)
+    // 3) Дополнительно пробуем профиль напрямую (бывает точнее по времени).
+    //    Игры и часы отсюда НЕ берём — в XML они без обложек и прогресса.
     loadSteamProfile().then((data) => {
       if (!alive || !data) {
         setSteamChecking(false);
         return;
       }
-      setSteam({ ...data, name: data.vanity || data.id64 });
+      const { games, ...rest } = data;
+      setSteam((prev) => ({ ...prev, ...rest, name: data.vanity || data.id64 }));
       setSteamLive(true);
       setSteamChecking(false);
     });
 
+    // Если вкладка открыта долго — раз в 10 минут подтягиваем свежие часы
+    const timer = setInterval(() => loadSteamData().then(applyGames), 10 * 60 * 1000);
+
     return () => {
       alive = false;
+      clearInterval(timer);
     };
   }, []);
 

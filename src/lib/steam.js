@@ -125,7 +125,11 @@ export function staticSteamProfile() {
       'avatars.fastly.steamstatic.com'
     ) || cfg.fallbackAvatar || '',
     groupName: steamData.groupName || '',
-    games: steamData.games?.length ? steamData.games : cfg.games || [],
+    games: steamData.games?.length
+      ? steamData.games
+      : (cfg.games || []).map((game) =>
+          typeof game === 'string' ? { name: game } : game
+        ),
     profileUrl: `https://steamcommunity.com/profiles/${id64}`,
     updatedAt: steamData.updatedAt || null,
   };
@@ -216,6 +220,56 @@ export async function loadSteamProfile() {
     }
   }
   return null;
+}
+
+/**
+ * Свежие игры и часы напрямую с GitHub. Файл src/data/steamProfile.json
+ * обновляется ботом каждый час, поэтому сайт показывает актуальные часы
+ * даже если сам сайт давно не пересобирался. Кэш — 10 минут, чтобы
+ * не дёргать GitHub при каждом клике по сайту.
+ */
+const DATA_KEY = 'mybio:steam-games';
+const DATA_TTL = 10 * 60 * 1000;
+const DATA_URL =
+  'https://raw.githubusercontent.com/kroniksdwdwd/mybio/main/src/data/steamProfile.json';
+
+export async function loadSteamData() {
+  try {
+    const raw = localStorage.getItem(DATA_KEY);
+    if (raw) {
+      const { data, ts } = JSON.parse(raw);
+      if (Date.now() - ts < DATA_TTL && data?.games?.length) return data;
+    }
+  } catch {
+    /* приватный режим или битый кэш — просто грузим заново */
+  }
+
+  try {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 8000);
+    const res = await fetch(`${DATA_URL}?t=${Date.now()}`, {
+      signal: controller.signal,
+      cache: 'no-store',
+    });
+    clearTimeout(timer);
+    if (!res.ok) return null;
+
+    const json = await res.json();
+    const games = Array.isArray(json?.games)
+      ? json.games.filter((game) => game && game.name)
+      : [];
+    if (!games.length) return null;
+
+    const data = { games, updatedAt: json.updatedAt || null };
+    try {
+      localStorage.setItem(DATA_KEY, JSON.stringify({ data, ts: Date.now() }));
+    } catch {
+      /* кэш не обязателен */
+    }
+    return data;
+  } catch {
+    return null;
+  }
 }
 
 /**

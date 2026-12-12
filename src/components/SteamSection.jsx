@@ -22,6 +22,20 @@ export default function SteamSection({ steam, steamChecking }) {
   const isOnline = steam?.onlineState === 'online';
   const profileUrl = `https://steamcommunity.com/profiles/${steam?.id64}`;
 
+  // На случай старых данных: игры приходят объектами, но строки тоже понимаем
+  const games = (steam?.games || [])
+    .map((game) => (typeof game === 'string' ? { name: game } : game))
+    .filter((game) => game && game.name);
+
+  const updatedLabel = steam?.updatedAt
+    ? new Date(steam.updatedAt).toLocaleString('ru-RU', {
+        day: '2-digit',
+        month: '2-digit',
+        hour: '2-digit',
+        minute: '2-digit',
+      })
+    : null;
+
   return (
     <section id="steam" className="steam-section" ref={sectionRef}>
       <div className="container">
@@ -69,12 +83,12 @@ export default function SteamSection({ steam, steamChecking }) {
               </div>
               <div className="steam-meta-item">
                 <span className="steam-meta-label">Games</span>
-                <span className="steam-meta-value">{steam?.games?.length || 0} tracked</span>
+                <span className="steam-meta-value">{games.length} games</span>
               </div>
             </div>
 
             <div className="steam-games">
-              {steam?.games?.slice(0, 6).map((game) => (
+              {games.slice(0, 6).map((game) => (
                 <div className="game-tile" key={game.name}>
                   <div className="game-tile-cover">
                     {game.cover || game.icon || game.logo ? (
@@ -128,6 +142,13 @@ export default function SteamSection({ steam, steamChecking }) {
                 </div>
               ))}
             </div>
+
+            {updatedLabel && (
+              <p className="steam-updated">
+                <span className="steam-updated-dot" aria-hidden="true" />
+                часы обновляются каждый час · {updatedLabel}
+              </p>
+            )}
 
             <div className="steam-actions">
               <a className="btn btn-primary" href={profileUrl} target="_blank" rel="noreferrer noopener">

@@ -5,8 +5,8 @@
   "realname": ".hilkach.",
   "location": "Singapore",
   "memberSince": "June 26, 2025",
-  "onlineState": "offline",
-  "stateMessage": "Offline",
+  "onlineState": "online",
+  "stateMessage": "Online",
   "avatarIcon": "https://avatars.fastly.steamstatic.com/1e2eed4131c3f391e30bba0c78559a0617acc765.jpg",
   "avatarMedium": "https://avatars.fastly.steamstatic.com/1e2eed4131c3f391e30bba0c78559a0617acc765_medium.jpg",
   "avatarFull": "https://avatars.fastly.steamstatic.com/1e2eed4131c3f391e30bba0c78559a0617acc765_full.jpg",
@@ -19,20 +19,33 @@
       "logo": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/227300/da84d11d3ddd817e0cca299608b469a854d75ba5/capsule_184x69.jpg?t=1796640432",
       "hours2wk": 6.2,
       "hoursTotal": 55,
-      "cover": "https://media.steampowered.com/steam/apps/227300/library_600x900.jpg",
+      "cover": "https://cdn.akamai.steamstatic.com/steam/apps/227300/library_600x900.jpg",
       "achievements": {
         "achieved": 7,
         "total": 114
       }
     },
     {
-      "name": "Waltz &amp; Jam Demo",
+      "name": "Waltz & Jam Demo",
       "appId": "2943400",
       "icon": "https://shared.fastly.steamstatic.com/community_assets/images/apps/2943400/c6da72b73f846f9a57d7295f410d6469a22bd293.jpg",
       "logo": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2943400/156e8db65aa2b680d2f4699d680dfb692cd29d27/capsule_184x69.jpg?t=1796461126",
       "hours2wk": 3,
       "hoursTotal": 3,
-      "cover": "https://media.steampowered.com/steam/apps/2943400/library_600x900.jpg",
+      "cover": "https://cdn.akamai.steamstatic.com/steam/apps/2943400/library_600x900.jpg",
+      "achievements": {
+        "achieved": 0,
+        "total": 0
+      }
+    },
+    {
+      "name": "DDNet",
+      "appId": "412220",
+      "icon": "https://shared.fastly.steamstatic.com/community_assets/images/apps/412220/fd98ee937665b65eeb4309d04709abad88c7dfa6.jpg",
+      "logo": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/412220/capsule_184x69.jpg?t=1757418450",
+      "hours2wk": 0.7,
+      "hoursTotal": 97,
+      "cover": "https://cdn.akamai.steamstatic.com/steam/apps/412220/library_600x900.jpg",
       "achievements": {
         "achieved": 0,
         "total": 0
@@ -45,7 +58,7 @@
       "logo": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/730/942c04efaa5bc87afb6f2a97dbf17ac614c8a84d/capsule_184x69.jpg?t=1793054556",
       "hours2wk": 0.6,
       "hoursTotal": 567,
-      "cover": "https://media.steampowered.com/steam/apps/730/library_600x900.jpg",
+      "cover": "https://cdn.akamai.steamstatic.com/steam/apps/730/library_600x900.jpg",
       "achievements": {
         "achieved": 0,
         "total": 0
@@ -58,25 +71,12 @@
       "logo": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3478870/d26a05bdaf448c04c8b0e2cd0ba080ef6a0b87a4/capsule_184x69.jpg?t=1795688647",
       "hours2wk": 0.6,
       "hoursTotal": 98,
-      "cover": "https://media.steampowered.com/steam/apps/3478870/library_hero.jpg",
+      "cover": "https://cdn.akamai.steamstatic.com/steam/apps/3478870/library_hero.jpg",
       "achievements": {
         "achieved": 13,
         "total": 45
       }
-    },
-    {
-      "name": "DDNet",
-      "appId": "412220",
-      "icon": "https://shared.fastly.steamstatic.com/community_assets/images/apps/412220/fd98ee937665b65eeb4309d04709abad88c7dfa6.jpg",
-      "logo": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/412220/capsule_184x69.jpg?t=1757418450",
-      "hours2wk": 0.1,
-      "hoursTotal": 96,
-      "cover": "https://media.steampowered.com/steam/apps/412220/library_600x900.jpg",
-      "achievements": {
-        "achieved": 0,
-        "total": 0
-      }
     }
   ],
-  "updatedAt": "2026-12-11T15:23:05.622Z"
+  "updatedAt": "2026-12-12T09:12:30.804Z"
 }

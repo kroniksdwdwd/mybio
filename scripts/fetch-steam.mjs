@@ -14,7 +14,7 @@
  *  steam-status.json в ветку status — сайт берёт его оттуда.
  * ============================================================
  */
-import { writeFile } from 'node:fs/promises';
+import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 
 const STEAM_ID = process.argv[2] || '76561199870670958';
@@ -40,6 +40,15 @@ const readAll = (tag) =>
     m[1].trim()
   );
 
+/** Steam иногда отдаёт названия с HTML-кодами (Waltz &amp; Jam) */
+const decodeEntities = (text) =>
+  text
+    .replace(/&amp;/g, '&')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;|&apos;/g, "'")
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>');
+
 /** Игры: иконка, обложка, часы */
 function readGames() {
   const block = xml.match(/<mostPlayedGames>([\s\S]*?)<\/mostPlayedGames>/)?.[1] || '';
@@ -49,7 +58,7 @@ function readGames() {
       g.match(new RegExp(`<${tag}>(?:<!\\[CDATA\\[)?(.*?)(?:\\]\\]>)?</${tag}>`))?.[1]?.trim() || '';
     const link = pick('gameLink');
     games.push({
-      name: pick('gameName'),
+      name: decodeEntities(pick('gameName')),
       appId: (link.match(/app\/(\d+)/) || [])[1] || '',
       icon: normalize(pick('gameIcon')),
       logo: normalize(pick('gameLogo')),
@@ -67,12 +76,15 @@ function readGames() {
  */
 async function pickCover(appId, fallback) {
   if (!appId) return fallback;
+  // cdn.akamai.steamstatic.com стабильно отдаёт картинки (media.steampowered.com
+  // иногда отвечает ошибкой, и тогда обложки пропадают в браузере)
+  const base = 'https://cdn.akamai.steamstatic.com/steam/apps';
   const candidates = [
-    `https://media.steampowered.com/steam/apps/${appId}/library_600x900.jpg`,
-    `https://media.steampowered.com/steam/apps/${appId}/library_600x900_2x.jpg`,
-    `https://media.steampowered.com/steam/apps/${appId}/library_hero.jpg`,
-    `https://media.steampowered.com/steam/apps/${appId}/header.jpg`,
-    `https://media.steampowered.com/steam/apps/${appId}/capsule_184x69.jpg`,
+    `${base}/${appId}/library_600x900.jpg`,
+    `${base}/${appId}/library_600x900_2x.jpg`,
+    `${base}/${appId}/library_hero.jpg`,
+    `${base}/${appId}/header.jpg`,
+    `${base}/${appId}/capsule_184x69.jpg`,
   ];
 
   for (const url of candidates) {
@@ -122,6 +134,18 @@ for (const game of games) {
   game.achievements = await fetchAchievements(STEAM_ID, game.appId);
 }
 
+// Если часы и список игр не изменились с прошлого раза — оставляем старую
+// дату обновления, чтобы каждый час не появлялся пустой коммит.
+let previous = null;
+try {
+  previous = JSON.parse(await readFile(OUT, 'utf8'));
+} catch {
+  /* файла ещё нет — первый запуск */
+}
+const sameGames =
+  Boolean(previous?.games) && JSON.stringify(previous.games) === JSON.stringify(games);
+const updatedAt = sameGames ? previous.updatedAt : new Date().toISOString();
+
 const profile = {
   id64: read('steamID64') || STEAM_ID,
   vanity: read('customURL') || read('steamID'),
@@ -136,7 +160,7 @@ const profile = {
   avatarFull,
   groupName: '',
   games,
-  updatedAt: new Date().toISOString(),
+  updatedAt,
 };
 
 if (!hash) {
@@ -157,4 +181,11 @@ const status = {
 await writeFile(OUT_STATUS, `${JSON.stringify(status, null, 2)}\n`, 'utf8');
 
 console.log('Профиль обновлён:', profile.name, '|', profile.onlineState);
+for (const game of profile.games) {
+  console.log(
+    `  ${game.name} — ${game.hoursTotal} ч всего, ${game.hours2wk} ч за 2 недели, ` +
+      `ачивки ${game.achievements.achieved}/${game.achievements.total}`
+  );
+}
+console.log(sameGames ? 'Часы и игры не изменились' : `Данные обновлены: ${updatedAt}`);
 console.log('Статус записан:', OUT_STATUS);

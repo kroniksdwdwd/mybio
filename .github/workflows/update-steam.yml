@@ -2,15 +2,20 @@ name: Update Steam profile data
 
 # GitHub-раннеры не ограничены CORS, поэтому скрипт может напрямую
 # читать XML-профиль Steam и складывать свежие данные в репозиторий.
-# Сайт использует src/data/steamProfile.json как основной источник.
+# Сайт берёт src/data/steamProfile.json с GitHub при каждом заходе,
+# поэтому часы и игры обновляются раз в час автоматически.
 
 on:
   schedule:
-    - cron: '23 */6 * * *'   # каждые 6 часов
+    - cron: '17 * * * *'   # каждый час
   workflow_dispatch:
 
 permissions:
   contents: write
+
+concurrency:
+  group: steam-data
+  cancel-in-progress: false
 
 jobs:
   update:
@@ -34,6 +39,7 @@ jobs:
           git add src/data/steamProfile.json
           if ! git diff --cached --quiet; then
             git commit -m "chore: update steam profile data"
+            git pull --rebase origin main
             git push
           else
             echo "Данные не изменились"

@@ -860,6 +860,25 @@
   background: var(--accent);
   transition: width 0.4s var(--ease);
 }
+
+/* Подпись «когда обновлялись часы» */
+.steam-updated {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: -10px 0 20px;
+  font-size: 10.5px;
+  color: var(--muted-2);
+  letter-spacing: 0.02em;
+}
+.steam-updated-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 6px rgba(122, 162, 247, 0.7);
+  flex: none;
+}
 .steam-actions {
   display: flex;
   flex-wrap: wrap;
